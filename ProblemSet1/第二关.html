@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <title>色感测试</title>
+    <style>
+        .box1 {
+            width: 100px;
+            height: 100px;
+            background: rgb(255, 78, 13);
+            position: absolute;
+            top: 200px;
+            left: 500px;
+        }
+
+        .box2 {
+            width: 100px;
+            height: 100px;
+            background: rgb(255, 65, 13);
+            position: absolute;
+            top: 200px;
+            right: 500px;
+        }
+
+        .box3 {
+            width: 100px;
+            height: 100px;
+            background: rgb(255, 65, 13);
+            position: absolute;
+            bottom: 200px;
+            left: 500px;
+        }
+
+        .box4 {
+            width: 100px;
+            height: 100px;
+            background: rgb(255, 65, 13);
+            position: absolute;
+            bottom: 200px;
+            right: 500px;
+        }
+    </style>
+</head>
+
+
+<body>
+    <h1>色感测试：选出颜色不一样的方块</h1>
+    <h2>第二关</h2>
+    <div id="board">
+        <div class="box1"></div>
+        <div class="box2"></div>
+        <div class="box3"></div>
+        <div class="box4"></div>
+    </div>
+    <script>
+        const box1 = document.querySelector(".box1");
+
+        box1.addEventListener("click", function () {
+            window.location.href = "第三关.html";
+        });
+        function gameOver() {
+            document.querySelector("h2").textContent = "Game Over";
+            document.querySelector("#board").hidden = true;
+        }
+
+        document.querySelector(".box2").addEventListener("click", gameOver);
+        document.querySelector(".box3").addEventListener("click", gameOver);
+        document.querySelector(".box4").addEventListener("click", gameOver);
+    </script>
+</body>
+
+</html>
